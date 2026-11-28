@@ -1,0 +1,8 @@
+liquid_cache_full/
+Aqua-baked.blend
+.liquid-bake-complete
+renders/
+*.blend1
+*.blend2
+__pycache__/
+.DS_Store
