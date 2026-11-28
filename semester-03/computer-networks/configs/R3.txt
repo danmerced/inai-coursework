@@ -1,0 +1,59 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname R3
+!
+! enable secret 5 <УЧЕБНОЕ_ЗНАЧЕНИЕ> — значение удалено из публичной копии
+!
+no ip domain-lookup
+ipv6 unicast-routing
+!
+interface Loopback4
+ ip address 192.168.4.1 255.255.255.0
+ ipv6 address FE80::3 link-local
+ ipv6 address 2001:DB8:ACAD:4::1/64
+ ipv6 ospf 1 area 3
+!
+interface Loopback5
+ ip address 192.168.5.1 255.255.255.0
+ ipv6 address FE80::3 link-local
+ ipv6 address 2001:DB8:ACAD:5::1/64
+ ipv6 ospf 1 area 3
+!
+interface Serial0/1/1
+ bandwidth 128
+ ip address 192.168.23.1 255.255.255.252
+ ! ip ospf message-digest-key 1 md5 <УЧЕБНОЕ_ЗНАЧЕНИЕ> — значение удалено из публичной копии
+ ipv6 address FE80::3 link-local
+ ipv6 address 2001:DB8:ACAD:23::1/64
+ ipv6 ospf 1 area 3
+ no shutdown
+!
+router ospf 1
+ router-id 3.3.3.3
+ log-adjacency-changes
+ area 3 authentication message-digest
+ passive-interface Loopback4
+ passive-interface Loopback5
+ network 192.168.4.0 0.0.0.255 area 3
+ network 192.168.5.0 0.0.0.255 area 3
+ network 192.168.23.0 0.0.0.3 area 3
+!
+ipv6 router ospf 1
+ router-id 3.3.3.3
+ log-adjacency-changes
+!
+line con 0
+ ! password 7 <УЧЕБНОЕ_ЗНАЧЕНИЕ> — значение удалено из публичной копии
+ logging synchronous
+ login
+!
+line vty 0 4
+ ! password 7 <УЧЕБНОЕ_ЗНАЧЕНИЕ> — значение удалено из публичной копии
+ logging synchronous
+ login
+!
+end

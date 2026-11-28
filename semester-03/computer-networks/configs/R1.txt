@@ -1,0 +1,70 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname R1
+!
+! enable secret 5 <УЧЕБНОЕ_ЗНАЧЕНИЕ> — значение удалено из публичной копии
+!
+no ip domain-lookup
+ipv6 unicast-routing
+!
+interface Loopback0
+ ip address 209.165.200.225 255.255.255.252
+!
+interface Loopback1
+ ip address 192.168.1.1 255.255.255.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:ACAD:1::1/64
+ ipv6 ospf 1 area 1
+ ipv6 ospf network point-to-point
+!
+interface Loopback2
+ ip address 192.168.2.1 255.255.255.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:ACAD:2::1/64
+ ipv6 ospf 1 area 1
+ ipv6 ospf network point-to-point
+!
+interface Serial0/1/0
+ bandwidth 128
+ ip address 192.168.12.1 255.255.255.252
+ ! ip ospf message-digest-key 1 md5 <УЧЕБНОЕ_ЗНАЧЕНИЕ> — значение удалено из публичной копии
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:ACAD:12::1/64
+ ipv6 ospf 1 area 0
+ clock rate 128000
+ no shutdown
+!
+router ospf 1
+ router-id 1.1.1.1
+ log-adjacency-changes
+ area 1 range 192.168.0.0 255.255.252.0
+ area 0 authentication message-digest
+ passive-interface Loopback1
+ passive-interface Loopback2
+ network 192.168.1.0 0.0.0.255 area 1
+ network 192.168.2.0 0.0.0.255 area 1
+ network 192.168.12.0 0.0.0.3 area 0
+ default-information originate
+!
+ipv6 router ospf 1
+ router-id 1.1.1.1
+ log-adjacency-changes
+ area 1 range 2001:DB8:ACAD:0::/62
+!
+ip route 0.0.0.0 0.0.0.0 Loopback0 
+!
+line con 0
+ ! password 7 <УЧЕБНОЕ_ЗНАЧЕНИЕ> — значение удалено из публичной копии
+ logging synchronous
+ login
+!
+line vty 0 4
+ ! password 7 <УЧЕБНОЕ_ЗНАЧЕНИЕ> — значение удалено из публичной копии
+ logging synchronous
+ login
+!
+end
