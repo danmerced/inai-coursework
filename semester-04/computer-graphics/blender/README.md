@@ -14,4 +14,4 @@
 - [10 — Round One — Arcade Edition](10-exam/README.md)
 - [11 — Orbit](11-finances/README.md)
 
-[Материалы и лицензии](CREDITS.md).
+
