@@ -7,3 +7,5 @@ __pycache__/
 **/fire_cache_full/
 **/liquid_cache_full/
 **/*-baked.blend
+**/.fire-bake-complete
+**/.liquid-bake-complete

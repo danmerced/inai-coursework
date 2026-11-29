@@ -1,7 +1,5 @@
 # 03. Obsidian — Tales of Scheherazade
 
-Скачайте [Obsidian.blend](Obsidian.blend) и откройте в Blender 4.3.2 или совместимой версии. Нажмите Space для воспроизведения анимации.
+![Кадр](poster.png)
 
-[Готовое видео](Obsidian-preview.mp4).
-
-[Материалы и авторство](CREDITS.md).
+Скачайте [Obsidian.blend](Obsidian.blend) и откройте в Blender 4.3.2 или новее. Нажмите Space для воспроизведения анимации.
