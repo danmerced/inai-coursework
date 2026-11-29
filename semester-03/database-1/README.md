@@ -14,4 +14,8 @@ python3 run_sql.py access-practice/commerce
 - [Access №1–8 (SQL-модели)](access-practice/README.md)
 - [SQL Server №1](sql-server/lab-01/README.md)
 
-Для форм и отчётов используйте Microsoft Access; нативные `.accdb` не включены. SQL Server — SSMS на учебной базе.
+- [Microsoft Access — создание нативных баз](access-native/README.md)
+- [SQL Server — библиотека](sql-server/library/README.md)
+
+SQL Server — SSMS на учебной базе.
+

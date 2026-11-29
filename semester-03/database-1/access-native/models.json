@@ -1,0 +1,461 @@
+[
+  {
+    "name": "AddressSchoolLibrary",
+    "statements": [
+      "CREATE TABLE [address] ([id] LONG, [last_name] TEXT(255) NOT NULL, [first_name] TEXT(255) NOT NULL, [birthday] TEXT(255), [gender] TEXT(255), [city] TEXT(255), [street] TEXT(255), [home_phone] TEXT(255), [mobile_phone] TEXT(255), CONSTRAINT [PK_address] PRIMARY KEY ([id]))",
+      "CREATE TABLE [students] ([id] LONG, [full_name] TEXT(255) NOT NULL, [class] TEXT(255), [birth_year] LONG, [address] TEXT(255), [phone] TEXT(255), CONSTRAINT [PK_students] PRIMARY KEY ([id]))",
+      "CREATE TABLE [grades] ([student_id] LONG, [credit1] LONG, [credit2] LONG, [credit3] LONG, CONSTRAINT [PK_grades] PRIMARY KEY ([student_id]))",
+      "CREATE TABLE [readers] ([id] LONG, [student_id] LONG, CONSTRAINT [PK_readers] PRIMARY KEY ([id]), CONSTRAINT [UQ_3] UNIQUE ([student_id]))",
+      "CREATE TABLE [books] ([id] LONG, [author] TEXT(255) NOT NULL, [title] TEXT(255) NOT NULL, [publication_year] LONG, CONSTRAINT [PK_books] PRIMARY KEY ([id]))",
+      "CREATE TABLE [loans] ([id] LONG, [reader_id] LONG, [book_id] LONG, [issued_on] TEXT(255), [returned_on] TEXT(255), CONSTRAINT [PK_loans] PRIMARY KEY ([id]))",
+      "ALTER TABLE [grades] ADD CONSTRAINT [FK_grades_0] FOREIGN KEY ([student_id]) REFERENCES [students] ([id])",
+      "ALTER TABLE [readers] ADD CONSTRAINT [FK_readers_0] FOREIGN KEY ([student_id]) REFERENCES [students] ([id])",
+      "ALTER TABLE [loans] ADD CONSTRAINT [FK_loans_0] FOREIGN KEY ([book_id]) REFERENCES [books] ([id])",
+      "ALTER TABLE [loans] ADD CONSTRAINT [FK_loans_1] FOREIGN KEY ([reader_id]) REFERENCES [readers] ([id])",
+      "INSERT INTO [address] ([id], [last_name], [first_name], [birthday], [gender], [city], [street], [home_phone], [mobile_phone]) VALUES (1, 'Иванова', 'Анна', '2005-03-20', 'Ж', 'Бишкек', 'Улица 1', '11-22-33', '000-111')",
+      "INSERT INTO [address] ([id], [last_name], [first_name], [birthday], [gender], [city], [street], [home_phone], [mobile_phone]) VALUES (2, 'Петров', 'Иван', '2005-04-10', 'М', 'Ош', 'Улица 2', '44-55-66', '000-222')",
+      "INSERT INTO [students] ([id], [full_name], [class], [birth_year], [address], [phone]) VALUES (1, 'Анна Иванова', '10А', 2009, 'Улица 1', '000-001')",
+      "INSERT INTO [students] ([id], [full_name], [class], [birth_year], [address], [phone]) VALUES (2, 'Иван Петров', '10Б', 2009, 'Улица 2', '000-002')",
+      "INSERT INTO [students] ([id], [full_name], [class], [birth_year], [address], [phone]) VALUES (3, 'Мария Соколова', '10А', 2009, 'Улица 3', '000-003')",
+      "INSERT INTO [grades] ([student_id], [credit1], [credit2], [credit3]) VALUES (1, 90, 85, 95)",
+      "INSERT INTO [grades] ([student_id], [credit1], [credit2], [credit3]) VALUES (2, 80, 75, 85)",
+      "INSERT INTO [grades] ([student_id], [credit1], [credit2], [credit3]) VALUES (3, 70, 75, 80)",
+      "INSERT INTO [readers] ([id], [student_id]) VALUES (1, 1)",
+      "INSERT INTO [readers] ([id], [student_id]) VALUES (2, 2)",
+      "INSERT INTO [readers] ([id], [student_id]) VALUES (3, 3)",
+      "INSERT INTO [books] ([id], [author], [title], [publication_year]) VALUES (1, 'А. Пушкин', 'Капитанская дочка', 1836)",
+      "INSERT INTO [books] ([id], [author], [title], [publication_year]) VALUES (2, 'Н. Гоголь', 'Ревизор', 1836)",
+      "INSERT INTO [loans] ([id], [reader_id], [book_id], [issued_on], [returned_on]) VALUES (1, 1, 1, '2025-10-01', '2025-10-10')",
+      "INSERT INTO [loans] ([id], [reader_id], [book_id], [issued_on], [returned_on]) VALUES (2, 2, 2, '2025-10-05', NULL)"
+    ],
+    "tables": [
+      {
+        "name": "address",
+        "fields": [
+          "id",
+          "last_name",
+          "first_name",
+          "birthday",
+          "gender",
+          "city",
+          "street",
+          "home_phone",
+          "mobile_phone"
+        ]
+      },
+      {
+        "name": "students",
+        "fields": [
+          "id",
+          "full_name",
+          "class",
+          "birth_year",
+          "address",
+          "phone"
+        ]
+      },
+      {
+        "name": "grades",
+        "fields": [
+          "student_id",
+          "credit1",
+          "credit2",
+          "credit3"
+        ]
+      },
+      {
+        "name": "readers",
+        "fields": [
+          "id",
+          "student_id"
+        ]
+      },
+      {
+        "name": "books",
+        "fields": [
+          "id",
+          "author",
+          "title",
+          "publication_year"
+        ]
+      },
+      {
+        "name": "loans",
+        "fields": [
+          "id",
+          "reader_id",
+          "book_id",
+          "issued_on",
+          "returned_on"
+        ]
+      }
+    ],
+    "queries": [
+      {
+        "name": "qAddressList",
+        "sql": "SELECT * FROM address ORDER BY last_name,first_name;"
+      },
+      {
+        "name": "qCityAddress",
+        "sql": "SELECT * FROM address WHERE city='Бишкек';"
+      },
+      {
+        "name": "qGrades",
+        "sql": "SELECT s.full_name,s.[class],g.credit1,g.credit2,g.credit3,Round((g.credit1+g.credit2+g.credit3)/3.0,2) AS average_score,g.credit1+g.credit2+g.credit3 AS total_score FROM students AS s INNER JOIN grades AS g ON s.id=g.student_id;"
+      },
+      {
+        "name": "qLibraryLoans",
+        "sql": "SELECT s.full_name,b.title,l.issued_on,l.returned_on FROM ((readers AS r INNER JOIN students AS s ON r.student_id=s.id) INNER JOIN loans AS l ON r.id=l.reader_id) INNER JOIN books AS b ON l.book_id=b.id;"
+      }
+    ],
+    "reports": [
+      {
+        "name": "qGrades",
+        "fields": [
+          "full_name",
+          "class",
+          "average_score",
+          "total_score"
+        ]
+      },
+      {
+        "name": "qLibraryLoans",
+        "fields": [
+          "full_name",
+          "title",
+          "issued_on",
+          "returned_on"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Commerce",
+    "statements": [
+      "CREATE TABLE [suppliers] ([id] LONG, [name] TEXT(255) NOT NULL, [director] TEXT(255), [address] TEXT(255), [phone] TEXT(255), CONSTRAINT [PK_suppliers] PRIMARY KEY ([id]))",
+      "CREATE TABLE [products] ([id] LONG, [name] TEXT(255) NOT NULL, [price] DOUBLE NOT NULL, CONSTRAINT [PK_products] PRIMARY KEY ([id]))",
+      "CREATE TABLE [receipts] ([id] LONG, [supplier_id] LONG NOT NULL, [product_id] LONG NOT NULL, [received_on] TEXT(255) NOT NULL, [quantity] LONG NOT NULL, CONSTRAINT [PK_receipts] PRIMARY KEY ([id]))",
+      "ALTER TABLE [receipts] ADD CONSTRAINT [FK_receipts_0] FOREIGN KEY ([product_id]) REFERENCES [products] ([id])",
+      "ALTER TABLE [receipts] ADD CONSTRAINT [FK_receipts_1] FOREIGN KEY ([supplier_id]) REFERENCES [suppliers] ([id])",
+      "INSERT INTO [suppliers] ([id], [name], [director], [address], [phone]) VALUES (1, 'Техно', 'Иван Иванов', 'Улица 1', '000-111')",
+      "INSERT INTO [suppliers] ([id], [name], [director], [address], [phone]) VALUES (2, 'Офис', 'Анна Петрова', 'Улица 2', '000-222')",
+      "INSERT INTO [products] ([id], [name], [price]) VALUES (1, 'Клавиатура', 1200)",
+      "INSERT INTO [products] ([id], [name], [price]) VALUES (2, 'Мышь', 600)",
+      "INSERT INTO [products] ([id], [name], [price]) VALUES (3, 'Кабель', 250)",
+      "INSERT INTO [receipts] ([id], [supplier_id], [product_id], [received_on], [quantity]) VALUES (1, 1, 1, '2025-10-01', 5)",
+      "INSERT INTO [receipts] ([id], [supplier_id], [product_id], [received_on], [quantity]) VALUES (2, 1, 2, '2025-10-01', 8)",
+      "INSERT INTO [receipts] ([id], [supplier_id], [product_id], [received_on], [quantity]) VALUES (3, 2, 3, '2025-10-05', 4)",
+      "INSERT INTO [receipts] ([id], [supplier_id], [product_id], [received_on], [quantity]) VALUES (4, 2, 1, '2025-10-08', 3)"
+    ],
+    "tables": [
+      {
+        "name": "suppliers",
+        "fields": [
+          "id",
+          "name",
+          "director",
+          "address",
+          "phone"
+        ]
+      },
+      {
+        "name": "products",
+        "fields": [
+          "id",
+          "name",
+          "price"
+        ]
+      },
+      {
+        "name": "receipts",
+        "fields": [
+          "id",
+          "supplier_id",
+          "product_id",
+          "received_on",
+          "quantity"
+        ]
+      }
+    ],
+    "queries": [
+      {
+        "name": "qReceiptDetails",
+        "sql": "SELECT r.id,r.received_on,s.name AS supplier,p.name AS product,r.quantity,p.price,r.quantity*p.price AS cost,r.supplier_id,r.product_id FROM (receipts AS r INNER JOIN suppliers AS s ON r.supplier_id=s.id) INNER JOIN products AS p ON r.product_id=p.id;"
+      },
+      {
+        "name": "qSupplierTotals",
+        "sql": "SELECT supplier,Sum(cost) AS total FROM qReceiptDetails GROUP BY supplier;"
+      },
+      {
+        "name": "qSupplierReceipts",
+        "sql": "PARAMETERS [Supplier number] Long; SELECT * FROM qReceiptDetails WHERE supplier_id=[Supplier number];"
+      },
+      {
+        "name": "qReceiptDates",
+        "sql": "SELECT * FROM qReceiptDetails WHERE received_on BETWEEN '2025-10-01' AND '2025-10-05';"
+      },
+      {
+        "name": "qProductsTotals",
+        "sql": "SELECT product,Sum(cost) AS total FROM qReceiptDetails GROUP BY product;"
+      }
+    ],
+    "reports": [
+      {
+        "name": "qSupplierTotals",
+        "fields": [
+          "supplier",
+          "total"
+        ]
+      },
+      {
+        "name": "qProductsTotals",
+        "fields": [
+          "product",
+          "total"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "FruitDelivery",
+    "statements": [
+      "CREATE TABLE [clients] ([id] LONG, [company] TEXT(255) NOT NULL, [contact] TEXT(255), [billing_address] TEXT(255), [city] TEXT(255), [postal_code] TEXT(255), [country] TEXT(255), [phone] TEXT(255), CONSTRAINT [PK_clients] PRIMARY KEY ([id]))",
+      "CREATE TABLE [suppliers] ([id] LONG, [company] TEXT(255) NOT NULL, [tax_rate] DOUBLE, [address] TEXT(255), [city] TEXT(255), [postal_code] TEXT(255), [country] TEXT(255), [phone] TEXT(255), [payment_method] TEXT(255), CONSTRAINT [PK_suppliers] PRIMARY KEY ([id]))",
+      "CREATE TABLE [employees] ([id] LONG, [first_name] TEXT(255) NOT NULL, [last_name] TEXT(255) NOT NULL, [position] TEXT(255), [extension] TEXT(255), [phone] TEXT(255), CONSTRAINT [PK_employees] PRIMARY KEY ([id]))",
+      "CREATE TABLE [products] ([id] LONG, [supplier_id] LONG, [name] TEXT(255) NOT NULL, [producer] TEXT(255), [price] DOUBLE NOT NULL, CONSTRAINT [PK_products] PRIMARY KEY ([id]))",
+      "CREATE TABLE [orders] ([id] LONG, [client_id] LONG NOT NULL, [employee_id] LONG, [placed_at] TEXT(255) NOT NULL, [order_number] TEXT(255) NOT NULL, [recipient] TEXT(255), [delivery_address] TEXT(255), [postal_code] TEXT(255), [recipient_phone] TEXT(255), CONSTRAINT [PK_orders] PRIMARY KEY ([id]), CONSTRAINT [UQ_4] UNIQUE ([order_number]))",
+      "CREATE TABLE [order_details] ([id] LONG, [order_id] LONG NOT NULL, [product_id] LONG NOT NULL, [quantity] LONG NOT NULL, [price] DOUBLE NOT NULL, [discount] DOUBLE, CONSTRAINT [PK_order_details] PRIMARY KEY ([id]))",
+      "CREATE TABLE [payments] ([id] LONG, [order_id] LONG NOT NULL, [amount] DOUBLE NOT NULL, [paid_at] TEXT(255), [method] TEXT(255), CONSTRAINT [PK_payments] PRIMARY KEY ([id]))",
+      "ALTER TABLE [products] ADD CONSTRAINT [FK_products_0] FOREIGN KEY ([supplier_id]) REFERENCES [suppliers] ([id])",
+      "ALTER TABLE [orders] ADD CONSTRAINT [FK_orders_0] FOREIGN KEY ([employee_id]) REFERENCES [employees] ([id])",
+      "ALTER TABLE [orders] ADD CONSTRAINT [FK_orders_1] FOREIGN KEY ([client_id]) REFERENCES [clients] ([id])",
+      "ALTER TABLE [order_details] ADD CONSTRAINT [FK_order_details_0] FOREIGN KEY ([product_id]) REFERENCES [products] ([id])",
+      "ALTER TABLE [order_details] ADD CONSTRAINT [FK_order_details_1] FOREIGN KEY ([order_id]) REFERENCES [orders] ([id])",
+      "ALTER TABLE [payments] ADD CONSTRAINT [FK_payments_0] FOREIGN KEY ([order_id]) REFERENCES [orders] ([id])",
+      "INSERT INTO [clients] ([id], [company], [contact], [billing_address], [city], [postal_code], [country], [phone]) VALUES (1, 'Fresh Market', 'Анна', 'Улица 1', 'Бишкек', '720001', 'Кыргызстан', '000-001')",
+      "INSERT INTO [clients] ([id], [company], [contact], [billing_address], [city], [postal_code], [country], [phone]) VALUES (2, 'Green Shop', 'Иван', 'Улица 2', 'Бишкек', '720002', 'Кыргызстан', '000-002')",
+      "INSERT INTO [clients] ([id], [company], [contact], [billing_address], [city], [postal_code], [country], [phone]) VALUES (3, 'Fruit Cafe', 'Мария', 'Улица 3', 'Ош', '723500', 'Кыргызстан', '000-003')",
+      "INSERT INTO [suppliers] ([id], [company], [tax_rate], [address], [city], [postal_code], [country], [phone], [payment_method]) VALUES (1, 'Сад', 0.12, 'Дорога 1', 'Бишкек', '720003', 'Кыргызстан', '000-010', 'Перевод')",
+      "INSERT INTO [suppliers] ([id], [company], [tax_rate], [address], [city], [postal_code], [country], [phone], [payment_method]) VALUES (2, 'Ферма', 0.12, 'Дорога 2', 'Ош', '723500', 'Кыргызстан', '000-011', 'Перевод')",
+      "INSERT INTO [employees] ([id], [first_name], [last_name], [position], [extension], [phone]) VALUES (1, 'Иван', 'Иванов', 'Менеджер', '101', '000-100')",
+      "INSERT INTO [employees] ([id], [first_name], [last_name], [position], [extension], [phone]) VALUES (2, 'Анна', 'Петрова', 'Менеджер', '102', '000-101')",
+      "INSERT INTO [products] ([id], [supplier_id], [name], [producer], [price]) VALUES (1, 1, 'Апельсин', 'Сад', 120)",
+      "INSERT INTO [products] ([id], [supplier_id], [name], [producer], [price]) VALUES (2, 1, 'Абрикос', 'Сад', 150)",
+      "INSERT INTO [products] ([id], [supplier_id], [name], [producer], [price]) VALUES (3, 2, 'Ананас', 'Ферма', 240)",
+      "INSERT INTO [products] ([id], [supplier_id], [name], [producer], [price]) VALUES (4, 2, 'Яблоко', 'Ферма', 85)",
+      "INSERT INTO [products] ([id], [supplier_id], [name], [producer], [price]) VALUES (5, 1, 'Груша', 'Сад', 105)",
+      "INSERT INTO [orders] ([id], [client_id], [employee_id], [placed_at], [order_number], [recipient], [delivery_address], [postal_code], [recipient_phone]) VALUES (1, 1, 1, '2025-10-01', 'D001', 'Fresh Market', 'Улица 1', '720001', '000-001')",
+      "INSERT INTO [orders] ([id], [client_id], [employee_id], [placed_at], [order_number], [recipient], [delivery_address], [postal_code], [recipient_phone]) VALUES (2, 2, 2, '2025-10-02', 'D002', 'Green Shop', 'Улица 2', '720002', '000-002')",
+      "INSERT INTO [orders] ([id], [client_id], [employee_id], [placed_at], [order_number], [recipient], [delivery_address], [postal_code], [recipient_phone]) VALUES (3, 1, 1, '2025-10-03', 'D003', 'Fresh Market', 'Улица 1', '720001', '000-001')",
+      "INSERT INTO [orders] ([id], [client_id], [employee_id], [placed_at], [order_number], [recipient], [delivery_address], [postal_code], [recipient_phone]) VALUES (4, 3, 2, '2025-10-04', 'D004', 'Fruit Cafe', 'Улица 3', '723500', '000-003')",
+      "INSERT INTO [order_details] ([id], [order_id], [product_id], [quantity], [price], [discount]) VALUES (1, 1, 1, 20, 120, 0.1)",
+      "INSERT INTO [order_details] ([id], [order_id], [product_id], [quantity], [price], [discount]) VALUES (2, 1, 2, 12, 150, 0.0)",
+      "INSERT INTO [order_details] ([id], [order_id], [product_id], [quantity], [price], [discount]) VALUES (3, 2, 4, 10, 85, 0.05)",
+      "INSERT INTO [order_details] ([id], [order_id], [product_id], [quantity], [price], [discount]) VALUES (4, 3, 3, 5, 240, 0.0)",
+      "INSERT INTO [order_details] ([id], [order_id], [product_id], [quantity], [price], [discount]) VALUES (5, 4, 5, 40, 105, 0.1)",
+      "INSERT INTO [payments] ([id], [order_id], [amount], [paid_at], [method]) VALUES (1, 1, 3960, '2025-10-01', 'Перевод')",
+      "INSERT INTO [payments] ([id], [order_id], [amount], [paid_at], [method]) VALUES (2, 2, 807.5, '2025-10-02', 'Наличные')",
+      "INSERT INTO [payments] ([id], [order_id], [amount], [paid_at], [method]) VALUES (3, 4, 2000, '2025-10-04', 'Перевод')"
+    ],
+    "tables": [
+      {
+        "name": "clients",
+        "fields": [
+          "id",
+          "company",
+          "contact",
+          "billing_address",
+          "city",
+          "postal_code",
+          "country",
+          "phone"
+        ]
+      },
+      {
+        "name": "suppliers",
+        "fields": [
+          "id",
+          "company",
+          "tax_rate",
+          "address",
+          "city",
+          "postal_code",
+          "country",
+          "phone",
+          "payment_method"
+        ]
+      },
+      {
+        "name": "employees",
+        "fields": [
+          "id",
+          "first_name",
+          "last_name",
+          "position",
+          "extension",
+          "phone"
+        ]
+      },
+      {
+        "name": "products",
+        "fields": [
+          "id",
+          "supplier_id",
+          "name",
+          "producer",
+          "price"
+        ]
+      },
+      {
+        "name": "orders",
+        "fields": [
+          "id",
+          "client_id",
+          "employee_id",
+          "placed_at",
+          "order_number",
+          "recipient",
+          "delivery_address",
+          "postal_code",
+          "recipient_phone"
+        ]
+      },
+      {
+        "name": "order_details",
+        "fields": [
+          "id",
+          "order_id",
+          "product_id",
+          "quantity",
+          "price",
+          "discount"
+        ]
+      },
+      {
+        "name": "payments",
+        "fields": [
+          "id",
+          "order_id",
+          "amount",
+          "paid_at",
+          "method"
+        ]
+      }
+    ],
+    "queries": [
+      {
+        "name": "qOrderLines",
+        "sql": "SELECT o.id AS order_id, o.order_number, c.company, p.name AS product, d.quantity, d.price, d.discount, Round(d.quantity*d.price*(1-d.discount),2) AS line_total FROM ((orders AS o INNER JOIN clients AS c ON o.client_id=c.id) INNER JOIN order_details AS d ON o.id=d.order_id) INNER JOIN products AS p ON d.product_id=p.id;"
+      },
+      {
+        "name": "qOrderTotals",
+        "sql": "SELECT order_number, company, Sum(line_total) AS order_total FROM qOrderLines GROUP BY order_number,company;"
+      },
+      {
+        "name": "qProductsByPrice",
+        "sql": "SELECT [name],price FROM products WHERE [name] Like 'А*' AND price BETWEEN 90 AND 160 ORDER BY [name];"
+      },
+      {
+        "name": "qClientOrders",
+        "sql": "PARAMETERS [Client company] Text (255); SELECT * FROM qOrderLines WHERE company=[Client company];"
+      },
+      {
+        "name": "qLargeOrders",
+        "sql": "SELECT * FROM qOrderTotals WHERE order_total>3000;"
+      },
+      {
+        "name": "qDiscounts",
+        "sql": "SELECT id, order_id,quantity*price AS gross,Round(quantity*price*discount,2) AS discount_amount FROM order_details;"
+      }
+    ],
+    "reports": [
+      {
+        "name": "qOrderTotals",
+        "fields": [
+          "order_number",
+          "company",
+          "order_total"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Payroll",
+    "statements": [
+      "CREATE TABLE [employees] ([id] LONG, [last_name] TEXT(255) NOT NULL, [first_name] TEXT(255) NOT NULL, [position] TEXT(255) NOT NULL, [address] TEXT(255), [phone] TEXT(255), [photo] LONGBINARY, [notes] TEXT(255), CONSTRAINT [PK_employees] PRIMARY KEY ([id]))",
+      "CREATE TABLE [payroll] ([employee_id] LONG, [rate] DOUBLE NOT NULL, [deduction_rate] DOUBLE NOT NULL, CONSTRAINT [PK_payroll] PRIMARY KEY ([employee_id]))",
+      "ALTER TABLE [payroll] ADD CONSTRAINT [FK_payroll_0] FOREIGN KEY ([employee_id]) REFERENCES [employees] ([id])",
+      "INSERT INTO [employees] ([id], [last_name], [first_name], [position], [address], [phone], [photo], [notes]) VALUES (1, 'Иванов', 'Иван', 'Инженер', 'Улица 1', '11-22-33', NULL, '')",
+      "INSERT INTO [employees] ([id], [last_name], [first_name], [position], [address], [phone], [photo], [notes]) VALUES (2, 'Петрова', 'Анна', 'Бухгалтер', 'Улица 2', '44-55-66', NULL, '')",
+      "INSERT INTO [employees] ([id], [last_name], [first_name], [position], [address], [phone], [photo], [notes]) VALUES (3, 'Соколов', 'Олег', 'Инженер', 'Улица 3', '77-88-99', NULL, '')",
+      "INSERT INTO [payroll] ([employee_id], [rate], [deduction_rate]) VALUES (1, 6500, 0.12)",
+      "INSERT INTO [payroll] ([employee_id], [rate], [deduction_rate]) VALUES (2, 5200, 0.1)",
+      "INSERT INTO [payroll] ([employee_id], [rate], [deduction_rate]) VALUES (3, 8000, 0.12)"
+    ],
+    "tables": [
+      {
+        "name": "employees",
+        "fields": [
+          "id",
+          "last_name",
+          "first_name",
+          "position",
+          "address",
+          "phone",
+          "notes"
+        ]
+      },
+      {
+        "name": "payroll",
+        "fields": [
+          "employee_id",
+          "rate",
+          "deduction_rate"
+        ]
+      }
+    ],
+    "queries": [
+      {
+        "name": "qEmployees",
+        "sql": "SELECT * FROM employees ORDER BY last_name;"
+      },
+      {
+        "name": "qPayroll",
+        "sql": "SELECT e.id,e.last_name,e.first_name,e.[position],p.rate,p.deduction_rate,Round(p.rate*p.deduction_rate,2) AS deductions,Round(p.rate*(1-p.deduction_rate),2) AS salary FROM employees AS e INNER JOIN payroll AS p ON e.id=p.employee_id;"
+      },
+      {
+        "name": "qEmployeeByName",
+        "sql": "PARAMETERS [Employee surname] Text (255); SELECT * FROM qPayroll WHERE last_name=[Employee surname];"
+      },
+      {
+        "name": "qSalaryRange",
+        "sql": "SELECT * FROM qPayroll WHERE rate>5500;"
+      },
+      {
+        "name": "qPayrollSummary",
+        "sql": "SELECT [position],Count(*) AS employee_count,Round(Avg(rate),2) AS avg_rate,Round(Sum(salary),2) AS total_salary FROM qPayroll GROUP BY [position];"
+      }
+    ],
+    "reports": [
+      {
+        "name": "qPayroll",
+        "fields": [
+          "last_name",
+          "first_name",
+          "position",
+          "rate",
+          "salary"
+        ]
+      },
+      {
+        "name": "qPayrollSummary",
+        "fields": [
+          "position",
+          "employee_count",
+          "avg_rate",
+          "total_salary"
+        ]
+      }
+    ]
+  }
+]
