@@ -1,0 +1,84 @@
+.root {
+    -fx-font-family: "System";
+    -fx-background-color: #f5f7fb;
+    -fx-font-size: 13px;
+}
+.label { -fx-text-fill: #202c40; }
+.button { -fx-cursor: hand; -fx-font-weight: bold; -fx-focus-traversable: true; }
+.button:focused { -fx-border-color: #739af9; -fx-border-width: 2; -fx-border-radius: 9; }
+.login-brand, .sidebar { -fx-background-color: #111c32; }
+.brand-mark {
+    -fx-background-color: #5279ee;
+    -fx-background-radius: 11;
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-height: 45;
+    -fx-min-width: 45;
+}
+.brand-eyebrow, .sidebar-section, .brand-caption {
+    -fx-text-fill: #8ca3c9;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.brand-headline { -fx-text-fill: white; -fx-font-size: 35px; -fx-font-weight: bold; }
+.brand-description { -fx-text-fill: #d0d9e8; -fx-font-size: 14px; }
+.heading { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #18253a; }
+.muted { -fx-text-fill: #66778c; }
+.field-label { -fx-text-fill: #6a7890; -fx-font-size: 11px; -fx-font-weight: bold; }
+.text-field {
+    -fx-background-color: white;
+    -fx-background-radius: 9;
+    -fx-border-color: #d8dfeb;
+    -fx-border-radius: 9;
+    -fx-padding: 12;
+    -fx-prompt-text-fill: #8e9bb0;
+}
+.text-field:focused { -fx-border-color: #5279ee; }
+.error { -fx-text-fill: #b93843; -fx-font-size: 12px; }
+.primary-button {
+    -fx-background-color: #315dd6; -fx-background-radius: 9;
+    -fx-text-fill: white; -fx-padding: 13;
+}
+.primary-button:hover { -fx-background-color: #244bb6; }
+.demo-card { -fx-background-color: #e9effa; -fx-background-radius: 10; -fx-padding: 14; }
+.demo-text { -fx-text-fill: #455878; -fx-font-size: 12px; }
+.sidebar-brand { -fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; }
+.sidebar-section { -fx-padding: 20 0 0 0; }
+.nav-active { -fx-background-color: #273a60; -fx-background-radius: 8; -fx-text-fill: white; -fx-padding: 11; -fx-font-weight: bold; }
+.profile-name { -fx-text-fill: white; -fx-font-weight: bold; }
+.profile-group { -fx-text-fill: #a9bad8; }
+.logout-button { -fx-background-color: #24334d; -fx-background-radius: 8; -fx-text-fill: #dce6f6; -fx-padding: 10; }
+.logout-button:hover { -fx-background-color: #314469; }
+.dashboard { -fx-background-color: #f5f7fb; }
+.panel, .lesson-card, .empty-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e7ef;
+    -fx-padding: 15;
+}
+.week-title, .day-title { -fx-font-weight: bold; -fx-font-size: 17px; }
+.outline-button, .icon-button {
+    -fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #dce2ed;
+    -fx-border-radius: 8; -fx-text-fill: #354766; -fx-padding: 7 13;
+}
+.icon-button { -fx-font-size: 17px; }
+.outline-button:hover, .icon-button:hover { -fx-background-color: #eaf0fb; }
+.day-tile { -fx-background-color: #f4f6fa; -fx-background-radius: 8; -fx-padding: 9 4; }
+.day-tile:hover { -fx-background-color: #e0e8fb; }
+.calendar-day { -fx-font-size: 11px; -fx-text-fill: #62728b; }
+.calendar-date { -fx-font-size: 21px; -fx-font-weight: bold; }
+.calendar-count { -fx-font-size: 10px; -fx-text-fill: #77859b; }
+.day-today { -fx-border-color: #5279ee; -fx-border-radius: 8; }
+.day-selected, .day-selected:hover { -fx-background-color: #315dd6; }
+.day-selected .label { -fx-text-fill: white; }
+.stat { -fx-background-color: #e5edff; -fx-background-radius: 20; -fx-text-fill: #3158bb; -fx-padding: 7 12; -fx-font-weight: bold; }
+.lesson-scroll, .lesson-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0; }
+.lesson-start { -fx-font-weight: bold; -fx-font-size: 18px; }
+.lesson-title { -fx-font-size: 15px; -fx-font-weight: bold; }
+.lesson-type { -fx-background-color: #eef2fc; -fx-background-radius: 6; -fx-padding: 6 9; -fx-text-fill: #3158bb; -fx-font-size: 11px; -fx-font-weight: bold; }
+.empty-card { -fx-padding: 40 20; }
+.empty-title { -fx-font-size: 18px; -fx-font-weight: bold; }
+.footnote { -fx-font-size: 11px; -fx-text-fill: #8995a9; }
