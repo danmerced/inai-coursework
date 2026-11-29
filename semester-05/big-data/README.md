@@ -1,6 +1,15 @@
 # Введение в большие данные
 
-Демонстрационные данные.
+Python 3.11, JDK 17; PostgreSQL 15+ для SQL. Демонстрационные данные.
+
+```bash
+python -m pip install -r requirements.txt
+python data/generate.py
+python labs/week12.py
+python labs/week15.py
+```
+
+Остальные Python/Spark-файлы запускайте отдельно. SQL из каталога проекта — через `psql` в выделенной пустой учебной базе, в порядке 02, 04, 05, 06.
 
 | Недели | Материалы |
 |---|---|
@@ -14,18 +23,3 @@
 | 13–14 | [ML Pipeline](labs/week13.py), [Supervised learning](labs/week14.py) |
 | 15 | [KMeans](labs/week15.py) |
 | Финальный проект | [Интегрированная аналитика](final-project.md) |
-
-## Запуск
-
-Python 3.11, JDK 17, PostgreSQL 15+ для SQL-части.
-
-```sh
-python -m pip install -r requirements.txt
-python data/generate.py
-python labs/week12.py
-python labs/week15.py
-```
-
-SQL выполнять в выделенной пустой базе с помощью psql из этого каталога, последовательно week02, week04, week05, week06. Для Spark запускать файлы по одному. Для week09 наблюдать Spark UI во время выполнения. Планы и Spark UI проверяются в Spark.
-
-Локальная сверка без Spark: `python labs/local_analysis.py`. [Фактический вывод pandas, SQLite и scikit-learn](results.md); PySpark и PostgreSQL требуют отдельной проверки. Полные worksheets 1–14 и финальная рубрика не получены.

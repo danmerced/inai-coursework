@@ -1,15 +1,10 @@
 # Проектирование БД, транзакции, JDBC, ORM
 
-JDK 17+, Maven. Выполните отдельно из каталога проекта:
+JDK 17+, Maven. Из этого каталога:
 
 ```bash
-cd jdbc && mvn compile exec:java
+(cd jdbc && mvn compile exec:java)
+(cd hibernate && mvn compile exec:java)
 ```
 
-```bash
-cd hibernate && mvn compile exec:java
-```
-
-H2 работает в памяти; данные после завершения не сохраняются.
-
-[Отчёт и материалы задания](REPORT.md).
+H2 работает в памяти.

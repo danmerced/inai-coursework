@@ -1,6 +1,6 @@
 # Языки программирования 1 (Python, Django)
 
-## СРС по силлабусу
+## СРС
 
 - [СРС 1: средняя температура каждой области](srs-01-average-temperatures/README.md).
 - [СРС 2: списки и кортежи](srs-02-lists-and-tuples/README.md).
@@ -12,7 +12,7 @@
 - [СРС 8: парсинг](srs-08-parsing/README.md).
 - [СРС 9: Django-приложение](django-project/README.md).
 
-## Другие практики
+## Практика
 
 - [Лабораторная №2: 15 задач](lab-02-conditions-loops/README.md).
 - [Лекция 2: 3 задачи break/continue](lecture-02-loop-exercises/README.md).

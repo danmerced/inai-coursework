@@ -1,15 +1,14 @@
 # Языки программирования 3 — Java
 
-| Коллоквиум | Практика |
-|---|---|
-| 1 | [Исключения, ресурсы, потоки и NIO](colloquium-1/) |
-| 2 | [Дата и время, ссылки JVM, MySQL](colloquium-2/) |
-| 3 | [JDBC, транзакции и Hibernate](colloquium-3/README.md) |
+JDK 17+.
 
-JDK 17+: `java colloquium-1/ExceptionsDemo.java`. SQL-файлы выполняйте в пустой базе MySQL; для JDBC и Hibernate установите Maven. MySQL и JDBC/Hibernate требуют запуска в соответствующей среде.
+```bash
+java colloquium-1/ExceptionsDemo.java
+```
 
-Индивидуальные варианты трёх СРСП не подтверждены.
+- [Коллоквиум 1](colloquium-1/)
+- [Коллоквиум 2](colloquium-2/)
+- [Коллоквиум 3 — JDBC, Hibernate (Maven)](colloquium-3/README.md)
+- [Курсовая — Student Portal](https://github.com/inai-student-portal/student-portal)
 
-## Курсовой проект
-
-[Student Portal](https://github.com/inai-student-portal/student-portal) — проект, зачтённый в качестве курсовой по информации студента. Репозиторий приватный; для проверки необходим доступ.
+SQL-файлы выполняйте в пустой учебной базе MySQL. Для Student Portal нужен доступ к отдельному приватному репозиторию; запуск — по его README.

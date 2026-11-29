@@ -1,21 +1,6 @@
 # Языки программирования 2 — Java
 
-| Коллоквиум | Темы |
-|---|---|
-| [1](colloquium-1/) | Main, типы, ввод, условия, циклы |
-| [2](colloquium-2/) | Массивы, матрицы, методы, строки |
-| [3](colloquium-3/) | Наследование, equals/hashCode, абстрактные классы, generics и коллекции |
-
-Каждый Exercise запускается отдельно. Для примера:
-
-```bash
-cd colloquium-1
-javac Exercise01.java
-java Exercise01
-```
-
-Для индивидуальных СРСП необходимо уточнить назначенные варианты.
-
-## Курсовая
-
-[Student Schedule — JavaFX](coursework-javafx/README.md): отдельное desktop-приложение для входа студента в аккаунт и просмотра расписания своей группы. Инструкция запуска и демонстрационные данные находятся в каталоге проекта.
+- [Коллоквиум 1](colloquium-1/README.md)
+- [Коллоквиум 2](colloquium-2/README.md)
+- [Коллоквиум 3](colloquium-3/README.md)
+- [Курсовая — Student Schedule (JavaFX)](coursework-javafx/README.md)

@@ -1,17 +1,13 @@
 # StudyDesk — Django: блог и менеджер задач
 
-Python 3.10+. Создайте виртуальное окружение:
+Python 3.10+.
 
 ```bash
 python -m venv .venv
-```
-
-Активация: Linux/macOS — `source .venv/bin/activate`; Windows CMD — `.venv\Scripts\activate`.
-
-```bash
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
 
-Откройте http://127.0.0.1:8000/ и зарегистрируйте аккаунт. После входа: /tasks/, /blog/, /api/tasks/, /api/posts/.
+В Windows вместо `source .venv/bin/activate` используйте `.venv\Scripts\activate` в CMD. Откройте http://127.0.0.1:8000/ и зарегистрируйтесь.

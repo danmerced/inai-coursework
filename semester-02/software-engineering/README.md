@@ -1,5 +1,7 @@
 # Инженерия программного обеспечения
 
+Откройте материалы в Markdown, диаграммы — в Markdown/SVG, презентации — в Marp.
+
 | № | Работа | Материал |
 |---|---|---|
 | 1 | Проектная идея и анализ | [Презентация](01-idea.md) |
@@ -14,4 +16,4 @@
 | 10 | Приёмочные сценарии | [Сценарии](10-acceptance-scenarios.md) |
 | 11 | Анализ рисков | [Презентация](11-risks.md) |
 
-[Доска Trello](https://trello.com/b/IfseBFhz/saifullin-momunbekova). Диаграммы открываются в Markdown/SVG, презентации — в Marp.
+[Доска Trello](https://trello.com/b/IfseBFhz/saifullin-momunbekova).

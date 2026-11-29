@@ -1,19 +1,7 @@
 # 02. The World Is Yours — Vintage Ascension
 
-**Задание:** text
+Скачайте [TheWorldIsYours.blend](TheWorldIsYours.blend) и откройте в Blender 4.3.2 или совместимой версии. Нажмите Space для воспроизведения анимации.
 
-Объёмная анимированная надпись, отдельные буквы на траекториях и вращающийся картографический глобус.
+[Готовое видео](TheWorldIsYours-preview.mp4).
 
-![Кадр из работы](poster.png)
-
-| Файл | Назначение |
-| --- | --- |
-| [`TheWorldIsYours.blend`](TheWorldIsYours.blend) | Редактируемая 3D-сцена Blender |
-| [`TheWorldIsYours-preview.mp4`](TheWorldIsYours-preview.mp4) | Готовый видеоролик |
-| [`poster.png`](poster.png) | Контрольный кадр |
-
-- Видео: 576×432, 30 FPS, 6 с, 180 кадров.
-- Объектов в сцене: 26; анимационных действий: 23.
-- Рабочая сцена проверена в Blender 4.3.2.
-
-[Подробности моделирования, анимации и команды рендера](TECHNICAL.md) · [Сведения об использовании материалов](CREDITS.md)
+[Материалы и авторство](CREDITS.md).

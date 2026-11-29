@@ -3,5 +3,3 @@
 ```bash
 python3 main.py
 ```
-
-[Отчёт и материалы задания](REPORT.md).

@@ -1,5 +1,7 @@
 # Ассоциативные правила
 
-Python 3: `python apriori.py`. [Результаты](results.md).
+Python 3.
 
-[Отчёт и материалы задания](REPORT.md).
+```bash
+python apriori.py
+```
