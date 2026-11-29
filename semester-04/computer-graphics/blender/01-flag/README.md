@@ -1,21 +1,11 @@
 # 01. Black Sails
 
-**Задание:** flag
+- [Скачать сцену Blender](BlackSails-Cinematic.blend)
+- [Скачать видео](BlackSails-preview.mp4)
+- [Кадр](poster.png)
 
-Пиратский флаг: симуляция ткани с закреплением и порывами ветра; штормовое море, непрерывный пролёт камеры.
+Откройте `BlackSails-Cinematic.blend` в Blender 4.3.2. Для просмотра анимации нажмите Space; для рендера — Render → Render Animation. Кэш Cloth встроен в сцену.
 
-![Кадр из работы](poster.png)
+[Настройки рендера и симуляции](TECHNICAL.md).
 
-| Файл | Назначение |
-| --- | --- |
-| [`BlackSails-Cinematic.blend`](BlackSails-Cinematic.blend) | Редактируемая 3D-сцена Blender |
-| [`BlackSails-preview.mp4`](BlackSails-preview.mp4) | Готовый видеоролик |
-| [`poster.png`](poster.png) | Контрольный кадр |
-
-- Видео: 576×432, 30 FPS, 6 с, 180 кадров.
-- Объектов в сцене: 738; анимационных действий: 14.
-- Рабочая сцена проверена в Blender 4.3.2.
-
-Ткань: физическая симуляция Cloth запечена внутри .blend; отдельный внешний кэш не нужен.
-
-[Подробности моделирования, анимации и команды рендера](TECHNICAL.md) · [Сведения об использовании материалов](CREDITS.md)
+[Материалы и авторство](CREDITS.md).

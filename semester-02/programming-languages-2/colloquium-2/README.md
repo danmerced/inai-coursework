@@ -1,3 +1,8 @@
 # Коллоквиум 2
 
-06 — массивы; 07 — матрицы; 08 — методы; 09 — String; 10 — StringBuilder, Arrays.
+Установите JDK. Каждый файл Exercise запускается отдельно, например:
+
+```bash
+javac Exercise06.java
+java Exercise06
+```

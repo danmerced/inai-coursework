@@ -7,8 +7,8 @@
 | Access №1–8 | [Заработная плата и Commerce](access-practice/README.md) |
 | SQL Server №1 | [Создание, отсоединение и присоединение базы](sql-server/lab-01/README.md) |
 
-SQL-часть моделей Access можно выполнить с помощью Python 3 и встроенного SQLite: python3 run_sql.py fruit-delivery. Аналогично запустить остальные каталоги с schema.sql и queries.sql. Данные демонстрационные.
+Python 3 / SQLite: `python3 run_sql.py fruit-delivery`. Для других моделей подставьте имя каталога.
 
-Нативные .accdb, формы, отчёты и макросы предстоит проверить в Access; SQL Server №1 требует SSMS и учебного экземпляра сервера. Точные условия SQL №1-2, №1-3, №2–6 и ЛР №7–10 пока не получены полностью.
+Формы и отчёты создаются в Microsoft Access (.accdb не включены); SQL Server — в SSMS на учебной базе. Результаты SQLite — в results.md.
 
-Фактические результаты SQLite сохранены в results.md соответствующих каталогов.
+Условия SQL №1-2, №1-3, №2–6 и ЛР №7–10 получены не полностью.

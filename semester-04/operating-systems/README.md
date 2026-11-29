@@ -10,7 +10,9 @@
 | Windows: реестр | [windows-registry.md](windows-registry.md) |
 | Установка ОС и ФС | [installation-and-filesystems.md](installation-and-filesystems.md) |
 
-Linux и программы C выполнены, вывод — [results.md](results.md). Запуск: `bash lab-04-linux.sh`, `gcc process-demo.c -o process-demo && ./process-demo`, аналогично memory-demo.c.
+## Запуск
+
+Linux: `bash lab-04-linux.sh`. C (GCC): `gcc process-demo.c -o process-demo && ./process-demo`, аналогично memory-demo.c. [Результаты](results.md).
 
 ### CMD и Windows
 
