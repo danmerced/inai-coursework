@@ -30,7 +30,7 @@ architectural lighting and a continuous dolly/orbit camera.
 
 The full cache was calculated to render the video. The ZIP contains a
 hero-frame cache only to keep Git size manageable. Re-bake the complete scene
-in Blender to play the native simulation. Production Blender 4.3.2 on Linux;
+in Blender to play the native simulation. Rendered using Blender 4.3.2 on Linux;
 target Blender 4.5 LTS on Apple Silicon. No external textures or music.
 
 ## Mac

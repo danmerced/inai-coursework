@@ -1,10 +1,10 @@
 # Deployment
 
-Proposed web deployment versus the local Java prototype.
+Local Java implementation and proposed web deployment.
 
 ```mermaid
 flowchart LR
- subgraph Local prototype
+ subgraph Local implementation
   A[Customer device JVM or Swing] --> B[OnlineStore and repositories]
   B --> C[(Local XML)]
   B --> D[Simulated payment]
@@ -17,4 +17,4 @@ flowchart LR
  end
 ```
 
-The web deployment is a design proposal. The implemented local prototype stores orders in XML and uses a simulated payment gateway.
+The local implementation stores orders in XML and uses a simulated payment gateway. The web deployment diagram represents the proposed architecture.

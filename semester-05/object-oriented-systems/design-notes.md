@@ -9,8 +9,8 @@
 - Law of Demeter: UI invokes store methods; XML implementation handles node traversal internally.
 - Review: stock operations synchronized, price represented by BigDecimal, rejected order never changes stock, XML schema checks structure, DOCTYPE and external resources disabled.
 - Complexity: cart add is average O(1); checkout is O(n) in distinct items plus XML file read/write O(m). For many orders use a transactional database instead.
-- Concurrency: separate read operations through ExecutorService, synchronized inventory. The prototype serializes checkout within one JVM. It is not multi-process safe and stock is not restored from XML; transactional stock + order + outbox should be used in production.
-- Usability: Swing lets a user pick a product and quantity; the CLI prints results. GUI uses in-memory storage for demonstration.
-- Use Git feature branches, small commits, code review and issue tracking. Suggested roles: requirements/design, implementation, review; no team work or real production deployment claimed.
+- Concurrency: separate read operations through ExecutorService, synchronized inventory. Checkout is serialized within one JVM. XML persists orders; inventory state is maintained in memory. Multi-process deployment requires transactional inventory, order storage and an outbox.
+- Usability: Swing lets a user pick a product and quantity; the CLI prints results. The GUI uses in-memory storage.
+- Suggested development workflow: Git feature branches, small commits, code review and issue tracking. Roles: requirements/design, implementation and review.
 
 DTD describes the tree, XSD additionally constrains quantities and monetary values. The demo uses XSD validation and disallows DOCTYPE to avoid processing external entities.
