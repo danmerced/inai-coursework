@@ -1,0 +1,406 @@
+{
+  "checked_at": "2026-11-28",
+  "blender": "4.3.2",
+  "notes": "Scene file opens and video decodes; this check does not certify full timeline simulation playback. Mantaflow was loaded using a Linux Python compatibility shim; Mac installation was not tested. Both separate bake-ready files were also opened and their native domain types and cache frame ranges verified.",
+  "projects": [
+    {
+      "number": 1,
+      "title": "Black Sails",
+      "folder": "01-flag",
+      "scene": "BlackSails-Cinematic.blend",
+      "scene_opened": true,
+      "scene_objects": 738,
+      "scene_actions": 14,
+      "scene_armatures": 0,
+      "missing_external_assets": 0,
+      "scene_frame_range": [
+        21,
+        200
+      ],
+      "scene_fps": 30.0,
+      "packed_assets": {
+        "images": 3,
+        "sounds": 1,
+        "fonts": 0
+      },
+      "fluid_domains": [],
+      "cloth": [
+        {
+          "object": "Jolly Roger | CLOTH",
+          "baked": true,
+          "disk_cache": false
+        }
+      ],
+      "video": "BlackSails-preview.mp4",
+      "video_decoded": true,
+      "video_width": 576,
+      "video_height": 432,
+      "video_fps": 30.0,
+      "video_frames": 180,
+      "video_duration_seconds": 6.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "status": "reviewed"
+    },
+    {
+      "number": 2,
+      "title": "The World Is Yours — Vintage Ascension",
+      "folder": "02-text",
+      "scene": "TheWorldIsYours.blend",
+      "scene_opened": true,
+      "scene_objects": 26,
+      "scene_actions": 23,
+      "scene_armatures": 0,
+      "missing_external_assets": 0,
+      "scene_frame_range": [
+        1,
+        180
+      ],
+      "scene_fps": 30.0,
+      "packed_assets": {
+        "images": 4,
+        "sounds": 1,
+        "fonts": 1
+      },
+      "fluid_domains": [],
+      "cloth": [],
+      "video": "TheWorldIsYours-preview.mp4",
+      "video_decoded": true,
+      "video_width": 576,
+      "video_height": 432,
+      "video_fps": 30.0,
+      "video_frames": 180,
+      "video_duration_seconds": 6.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "status": "reviewed"
+    },
+    {
+      "number": 3,
+      "title": "Obsidian — Tales of Scheherazade",
+      "folder": "03-vase",
+      "scene": "Obsidian.blend",
+      "scene_opened": true,
+      "scene_objects": 40,
+      "scene_actions": 27,
+      "scene_armatures": 0,
+      "missing_external_assets": 0,
+      "scene_frame_range": [
+        1,
+        180
+      ],
+      "scene_fps": 30.0,
+      "packed_assets": {
+        "images": 0,
+        "sounds": 1,
+        "fonts": 2
+      },
+      "fluid_domains": [],
+      "cloth": [],
+      "video": "Obsidian-preview.mp4",
+      "video_decoded": true,
+      "video_width": 576,
+      "video_height": 324,
+      "video_fps": 30.0,
+      "video_frames": 180,
+      "video_duration_seconds": 6.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "status": "reviewed"
+    },
+    {
+      "number": 4,
+      "title": "Inferno — The Fire Within",
+      "folder": "04-flame",
+      "scene": "Inferno.blend",
+      "scene_opened": true,
+      "scene_objects": 334,
+      "scene_actions": 118,
+      "scene_armatures": 0,
+      "missing_external_assets": 0,
+      "scene_frame_range": [
+        1,
+        180
+      ],
+      "scene_fps": 30.0,
+      "packed_assets": {
+        "images": 0,
+        "sounds": 1,
+        "fonts": 1
+      },
+      "fluid_domains": [
+        {
+          "object": "FIRE DOMAIN | Mantaflow adaptive gas simulation",
+          "type": "GAS",
+          "cache_directory": "//fire_cache",
+          "cache_exists": true,
+          "cache_type": "ALL",
+          "frame_range": [
+            1,
+            180
+          ]
+        }
+      ],
+      "cloth": [],
+      "video": "Inferno-preview.mp4",
+      "video_decoded": true,
+      "video_width": 576,
+      "video_height": 324,
+      "video_fps": 30.0,
+      "video_frames": 180,
+      "video_duration_seconds": 6.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "status": "reviewed"
+    },
+    {
+      "number": 5,
+      "title": "Aqua — Aureole",
+      "folder": "05-fountain",
+      "scene": "Aqua.blend",
+      "scene_opened": true,
+      "scene_objects": 340,
+      "scene_actions": 1,
+      "scene_armatures": 0,
+      "missing_external_assets": 0,
+      "scene_frame_range": [
+        33,
+        212
+      ],
+      "scene_fps": 30.0,
+      "packed_assets": {
+        "images": 0,
+        "sounds": 1,
+        "fonts": 0
+      },
+      "fluid_domains": [
+        {
+          "object": "LIQUID DOMAIN | 21 native falling water strands",
+          "type": "LIQUID",
+          "cache_directory": "//liquid_cache",
+          "cache_exists": true,
+          "cache_type": "ALL",
+          "frame_range": [
+            1,
+            212
+          ]
+        }
+      ],
+      "cloth": [],
+      "video": "Aqua-preview.mp4",
+      "video_decoded": true,
+      "video_width": 576,
+      "video_height": 324,
+      "video_fps": 30.0,
+      "video_frames": 180,
+      "video_duration_seconds": 6.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "status": "working-version"
+    },
+    {
+      "number": 6,
+      "title": "Beyond the Void",
+      "folder": "06-planets",
+      "scene": "06_BEYOND_THE_VOID.blend",
+      "scene_opened": true,
+      "scene_objects": 694,
+      "scene_actions": 46,
+      "scene_armatures": 0,
+      "missing_external_assets": 0,
+      "scene_frame_range": [
+        1,
+        240
+      ],
+      "scene_fps": 24.0,
+      "packed_assets": {
+        "images": 2,
+        "sounds": 1,
+        "fonts": 0
+      },
+      "fluid_domains": [],
+      "cloth": [],
+      "video": "06_BEYOND_THE_VOID.mp4",
+      "video_decoded": true,
+      "video_width": 1280,
+      "video_height": 720,
+      "video_fps": 24.0,
+      "video_frames": 240,
+      "video_duration_seconds": 10.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "status": "reviewed"
+    },
+    {
+      "number": 7,
+      "title": "Forma",
+      "folder": "07-building",
+      "scene": "07_FORMA.blend",
+      "scene_opened": true,
+      "scene_objects": 314,
+      "scene_actions": 3,
+      "scene_armatures": 0,
+      "missing_external_assets": 0,
+      "scene_frame_range": [
+        1,
+        240
+      ],
+      "scene_fps": 24.0,
+      "packed_assets": {
+        "images": 0,
+        "sounds": 1,
+        "fonts": 0
+      },
+      "fluid_domains": [],
+      "cloth": [],
+      "video": "07_FORMA.mp4",
+      "video_decoded": true,
+      "video_width": 1280,
+      "video_height": 720,
+      "video_fps": 24.0,
+      "video_frames": 240,
+      "video_duration_seconds": 10.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "status": "reviewed"
+    },
+    {
+      "number": 8,
+      "title": "Brick Side of the Force",
+      "folder": "08-char",
+      "scene": "08_BRICK_SIDE_OF_THE_FORCE.blend",
+      "scene_opened": true,
+      "scene_objects": 1008,
+      "scene_actions": 61,
+      "scene_armatures": 1,
+      "missing_external_assets": 0,
+      "scene_frame_range": [
+        1,
+        240
+      ],
+      "scene_fps": 24.0,
+      "packed_assets": {
+        "images": 0,
+        "sounds": 1,
+        "fonts": 0
+      },
+      "fluid_domains": [],
+      "cloth": [
+        {
+          "object": "Minifig • pinned fabric cape",
+          "baked": true,
+          "disk_cache": false
+        }
+      ],
+      "video": "08_BRICK_SIDE_OF_THE_FORCE.mp4",
+      "video_decoded": true,
+      "video_width": 1280,
+      "video_height": 720,
+      "video_fps": 24.0,
+      "video_frames": 240,
+      "video_duration_seconds": 10.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "status": "reviewed"
+    },
+    {
+      "number": 9,
+      "title": "Arachnid",
+      "folder": "09-spider",
+      "scene": "09_ARACHNID.blend",
+      "scene_opened": true,
+      "scene_objects": 807,
+      "scene_actions": 70,
+      "scene_armatures": 1,
+      "missing_external_assets": 0,
+      "scene_frame_range": [
+        1,
+        240
+      ],
+      "scene_fps": 40.0,
+      "packed_assets": {
+        "images": 0,
+        "sounds": 1,
+        "fonts": 0
+      },
+      "fluid_domains": [],
+      "cloth": [],
+      "video": "09_ARACHNID.mp4",
+      "video_decoded": true,
+      "video_width": 1280,
+      "video_height": 720,
+      "video_fps": 40.0,
+      "video_frames": 240,
+      "video_duration_seconds": 6.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "status": "reviewed"
+    },
+    {
+      "number": 10,
+      "title": "Round One — Arcade Edition",
+      "folder": "10-exam",
+      "scene": "10_ROUND_ONE.blend",
+      "scene_opened": true,
+      "scene_objects": 832,
+      "scene_actions": 564,
+      "scene_armatures": 0,
+      "missing_external_assets": 0,
+      "scene_frame_range": [
+        1,
+        264
+      ],
+      "scene_fps": 24.0,
+      "packed_assets": {
+        "images": 5,
+        "sounds": 1,
+        "fonts": 3
+      },
+      "fluid_domains": [],
+      "cloth": [],
+      "video": "10_ROUND_ONE.mp4",
+      "video_decoded": true,
+      "video_width": 1280,
+      "video_height": 720,
+      "video_fps": 24.0,
+      "video_frames": 264,
+      "video_duration_seconds": 11.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "status": "reviewed"
+    },
+    {
+      "number": 11,
+      "title": "Orbit",
+      "folder": "11-finances",
+      "scene": "11_ORBIT.blend",
+      "scene_opened": true,
+      "scene_objects": 244,
+      "scene_actions": 187,
+      "scene_armatures": 2,
+      "missing_external_assets": 0,
+      "scene_frame_range": [
+        1,
+        240
+      ],
+      "scene_fps": 30.0,
+      "packed_assets": {
+        "images": 5,
+        "sounds": 1,
+        "fonts": 3
+      },
+      "fluid_domains": [],
+      "cloth": [],
+      "video": "11_ORBIT.mp4",
+      "video_decoded": true,
+      "video_width": 1280,
+      "video_height": 720,
+      "video_fps": 30.0,
+      "video_frames": 240,
+      "video_duration_seconds": 8.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "status": "reviewed"
+    }
+  ]
+}

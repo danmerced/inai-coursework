@@ -1,0 +1,8 @@
+fire_cache_full/
+renders/
+Inferno-baked.blend
+.fire-bake-complete
+*.blend1
+*.blend2
+__pycache__/
+.DS_Store
