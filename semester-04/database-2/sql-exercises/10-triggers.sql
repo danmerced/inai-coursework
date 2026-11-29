@@ -24,10 +24,16 @@ GO
 INSERT INTO dbo.TriggerDemo VALUES(1,100);
 UPDATE dbo.TriggerDemo SET amount=120 WHERE id=1;
 DELETE FROM dbo.TriggerDemo WHERE id=1;
+DECLARE @rejected bit=0;
 BEGIN TRY
  INSERT INTO dbo.TriggerDemo VALUES(2,-100);
 END TRY
 BEGIN CATCH
+ IF ERROR_NUMBER()<>50001 THROW;
+ SET @rejected=1;
  SELECT ERROR_MESSAGE() AS validation_message;
 END CATCH;
+IF @rejected=0 THROW 51402,'Expected negative amount to be rejected',1;
 SELECT * FROM dbo.TriggerAudit;
+GO
+

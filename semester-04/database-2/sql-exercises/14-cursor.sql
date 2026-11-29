@@ -17,3 +17,17 @@ DEALLOCATE client_cursor;
 SELECT * FROM @result;
 -- Set-based equivalent:
 SELECT k.id_klient,COUNT(c.id_kontakty) AS contact_count FROM klient k LEFT JOIN kontakty c ON k.id_klient=c.id_klient GROUP BY k.id_klient;
+
+-- Compare both directions to detect missing or extra cursor rows.
+IF EXISTS(
+    SELECT client_id,contact_count FROM @result
+    EXCEPT
+    SELECT k.id_klient,COUNT(c.id_kontakty) FROM klient k LEFT JOIN kontakty c ON k.id_klient=c.id_klient GROUP BY k.id_klient
+) OR EXISTS(
+    SELECT k.id_klient,COUNT(c.id_kontakty) FROM klient k LEFT JOIN kontakty c ON k.id_klient=c.id_klient GROUP BY k.id_klient
+    EXCEPT
+    SELECT client_id,contact_count FROM @result
+)
+    THROW 51403,'Cursor and set-based results differ',1;
+PRINT 'Lesson 14 checks passed';
+GO
