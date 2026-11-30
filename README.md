@@ -1,15 +1,5 @@
 # INAI Coursework
 
-## Скачать
-
-На GitHub нажмите **Code → Download ZIP** или выполните:
-
-```bash
-git clone https://github.com/danmerced/inai-coursework.git
-```
-
-Инструкции по запуску находятся в README соответствующего проекта.
-
 ## [1-й курс, 1-й семестр](semester-01/README.md)
 
 - [Языки программирования 1 — Python и Django](semester-01/programming-languages-1/README.md)

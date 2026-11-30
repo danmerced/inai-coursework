@@ -1,11 +1,10 @@
 # Мобильные проекты — материалы собраны 30.11.2026
 
-| Проект | Название |
-|---|---|
-| [nova-market](nova-market/README.md) | NovaMarket |
-| [mech-duel](mech-duel/README.md) | Mech Duel |
-| [campus-pulse](campus-pulse/README.md) | CampusPulse |
-| [rick-coins](rick-coins/README.md) | RickCoins |
-| [fin-vault](fin-vault/README.md) | FinVault |
-| [sonora](sonora/README.md) | Sonora — курсовой проект |
+- [NovaMarket](nova-market/README.md)
+- [Mech Duel](mech-duel/README.md)
+- [CampusPulse](campus-pulse/README.md)
+- [RickCoins](rick-coins/README.md)
+- [FinVault](fin-vault/README.md)
+- [Sonora — курсовой проект](sonora/README.md)
 
+Комплект включает предоставленные архивы и реконструкции из диалогов Gemini. Сведения о происхождении указаны в каждом проекте.

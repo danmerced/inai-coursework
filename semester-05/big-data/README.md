@@ -1,16 +1,5 @@
 # Введение в большие данные
 
-Python 3.11, JDK 17; PostgreSQL 15+ для SQL. Демонстрационные данные.
-
-```bash
-python -m pip install -r requirements.txt
-python data/generate.py
-python labs/week12.py
-python labs/week15.py
-```
-
-Остальные Python/Spark-файлы запускайте отдельно. SQL из каталога проекта — через `psql` в выделенной пустой учебной базе, в порядке 02, 04, 05, 06.
-
 | Недели | Материалы |
 |---|---|
 | 1, 3, 10, 11 | [Теоретические задания](worksheets.md) |
@@ -23,3 +12,5 @@ python labs/week15.py
 | 13–14 | [ML Pipeline](labs/week13.py), [Supervised learning](labs/week14.py) |
 | 15 | [KMeans](labs/week15.py) |
 | Финальный проект | [Интегрированная аналитика](final-project.md) |
+
+Демонстрационные данные.

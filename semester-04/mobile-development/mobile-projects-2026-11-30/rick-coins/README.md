@@ -1,18 +1,6 @@
 # RickCoins
 
-## Запуск
-
-Установите Flutter SDK (совместимый с Dart 3.14+) и Android Studio с Android SDK. Подключите Android-устройство или запустите эмулятор.
-
-В корне этого проекта:
-
-```bash
-flutter create --platforms=android --project-name=rick_coins --org=com.example --no-pub .
-flutter pub get
-flutter run
-```
-
-Биржа и платежи являются симуляцией; реальные деньги и внешняя биржа не используются.
+Симуляция биржи и платежей без реальных денег.
 
 ## Происхождение
 

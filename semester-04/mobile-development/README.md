@@ -1,3 +1,4 @@
-# Study Notes — Android
+# Разработка мобильных приложений
 
-Android Studio, JDK 17, Android SDK 34, Gradle 8.7 (Wrapper не включён). Откройте каталог проекта, синхронизируйте Gradle и запустите `app` на эмуляторе или устройстве Android API 23+.
+- [Study Notes — Android](app/)
+- [Шесть мобильных проектов — комплект от 30.11.2026](mobile-projects-2026-11-30/README.md)

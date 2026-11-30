@@ -1,18 +1,6 @@
 # NovaMarket
 
-## Запуск
-
-Установите Flutter SDK (совместимый с Dart 3.14+) и Android Studio с Android SDK. Подключите Android-устройство или запустите эмулятор.
-
-В корне этого проекта:
-
-```bash
-flutter create --platforms=android --project-name=delisious_rsaifulin --org=com.example --no-pub .
-flutter pub get
-flutter run
-```
-
-Демонстрационные учётные записи: покупатель — buyer@nova.market / password123; администратор — admin@nova.market / admin123. Данные локальные, демонстрационные.
+Данные локальные, демонстрационные.
 
 ## Происхождение
 
